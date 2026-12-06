@@ -1,93 +1,45 @@
-import React, { useEffect, useRef } from 'react';
+import React from 'react';
 import engineBay from '../assets/engine-bay.jpg';
 
-const About: React.FC = () => {
-    const sectionRef = useRef<HTMLElement>(null);
+const About: React.FC = () => (
+    <section id="about" className="py-24 md:py-36 border-b border-line">
+        <div className="container-custom grid md:grid-cols-12 gap-x-10 gap-y-14">
+            <div className="md:col-span-7 reveal">
+                <p className="eyebrow eyebrow-red mb-8">01 — Why we exist</p>
+                <h2 className="display text-[clamp(3rem,8vw,7.5rem)]">
+                    We don't just build cars.<br />
+                    We build <span className="text-accent-red">legacies.</span>
+                </h2>
 
-    useEffect(() => {
-        const observer = new IntersectionObserver((entries) => {
-            entries.forEach(entry => {
-                if (entry.isIntersecting) {
-                    entry.target.classList.add('opacity-100', 'translate-y-0');
-                    entry.target.classList.remove('opacity-0', 'translate-y-10');
-                }
-            });
-        }, { threshold: 0.1 });
+                <div className="mt-12 grid md:grid-cols-2 gap-8 text-text-secondary leading-relaxed">
+                    <p>
+                        <strong className="text-text-primary font-semibold">Tuned Society</strong> was born from a simple frustration: the gap between <em className="text-text-primary">"I want this"</em> and <em className="text-text-primary">"How do I get this?"</em>.
+                    </p>
+                    <p>
+                        The Indian automotive scene is exploding, but finding the right parts, the right advice and, most importantly, the right mechanics is a nightmare. Forums are dead, Instagram is cluttered, and trial-and-error is expensive.
+                    </p>
+                    <p className="md:col-span-2 md:max-w-[34rem]">
+                        We bridge that gap. We curate the best garages, decode the complex world of mods, and guide you step-by-step to your dream build. No gatekeeping. No BS. Just pure automotive passion.
+                    </p>
+                </div>
 
-        if (sectionRef.current) {
-            const elements = sectionRef.current.querySelectorAll('.animate-on-scroll');
-            elements.forEach(el => observer.observe(el));
-        }
-
-        return () => observer.disconnect();
-    }, []);
-
-    return (
-        <section id="about" ref={sectionRef} className="py-24 bg-bg-secondary relative overflow-hidden">
-            {/* Gradient Overlay for seamless transition */}
-            <div className="absolute top-0 left-0 w-full h-32 bg-gradient-to-b from-bg-primary to-bg-secondary pointer-events-none z-0"></div>
-
-            <div className="container-custom relative z-10">
-                <div className="grid grid-cols-1 md:grid-cols-2 gap-16 items-center">
-                    <div className="space-y-8 animate-on-scroll opacity-0 translate-y-10 transition-all duration-700">
-                        <h2 className="text-4xl md:text-5xl font-heading font-bold uppercase tracking-wide">
-                            We Don’t Just <span className="text-accent-red">Build</span> Cars.<br />
-                            We Build <span className="text-white">Legacies.</span>
-                        </h2>
-
-                        <div className="space-y-6 text-text-secondary text-lg leading-relaxed">
-                            <p>
-                                <strong className="text-white">Tuned Society</strong> was born from a simple frustration: the gap between
-                                <em className="text-white"> "I want this"</em> and <em className="text-white">"How do I get this?"</em>.
-                            </p>
-                            <p>
-                                The Indian automotive scene is exploding, but finding the right parts, the right advice, and most importantly,
-                                the right <span className="text-accent-red">mechanics</span> is a nightmare. Forums are dead, Instagram is
-                                cluttered, and trial-and-error is expensive.
-                            </p>
-                            <p>
-                                We bridge that gap. We curate the best garages, decode the complex world of mods, and guide you
-                                step-by-step to your dream build. No gatekeeping. No BS. Just pure automotive passion.
-                            </p>
-                        </div>
-
-                        <div className="flex gap-8 pt-4">
-                            {/* <div>
-                                <h3 className="text-3xl font-heading font-bold text-white">500+</h3>
-                                <p className="text-sm text-text-muted uppercase tracking-wider">Builds Consulted</p>
-                            </div> */}
-                            {/* <div>
-                                <h3 className="text-3xl font-heading font-bold text-white">50+</h3>
-                                <p className="text-sm text-text-muted uppercase tracking-wider">Verified Partners</p>
-                            </div> */}
-                            <div>
-                                <h3 className="text-3xl font-heading font-bold text-white">100%</h3>
-                                <p className="text-sm text-text-muted uppercase tracking-wider">Enthusiast Driven</p>
-                            </div>
-                        </div>
-                    </div>
-
-                    <div className="relative animate-on-scroll opacity-0 translate-y-10 transition-all duration-700 delay-200">
-                        {/* Abstract Art / Image Placeholder */}
-                        <div className="relative md:aspect-[5/4] rounded-lg overflow-hidden md:border md:border-white/5 group">
-                            <img
-                                src={engineBay}
-                                alt="Engine Bay"
-                                className="w-full h-full object-contain md:object-cover"
-                            />
-                            <div className="absolute inset-0 bg-gradient-to-t from-bg-primary via-transparent to-transparent opacity-60"></div>
-
-                            {/* Floating Card */}
-                            <div className="absolute bottom-0 left-0 right-0 md:bottom-0 md:left-8 md:right-8 bg-bg-card/90 backdrop-blur-md p-1.5 md:p-2.5 rounded-t md:rounded border-t border-white/10 shadow-2xl">
-                                <p className="font-heading italic text-[10px] md:text-sm text-white leading-none">"The details are not the details. They make the design."</p>
-                                <p className="mt-0.5 text-[8px] md:text-[10px] text-accent-red font-bold uppercase tracking-widest">- Charles Eames</p>
-                            </div>
-                        </div>
-                    </div>
+                <div className="mt-14 pt-6 border-t border-line flex items-baseline gap-5">
+                    <span className="display text-7xl md:text-8xl text-accent-red">100%</span>
+                    <span className="font-mono text-[11px] uppercase tracking-[0.2em] text-text-muted">Enthusiast driven</span>
                 </div>
             </div>
-        </section>
-    );
-};
+
+            <figure className="md:col-span-5 reveal self-start md:sticky md:top-28" style={{ transitionDelay: '120ms' }}>
+                <div className="plate relative aspect-[4/5] overflow-hidden border border-line">
+                    <img src={engineBay} alt="Engine bay" className="w-full h-full object-cover" />
+                    <span className="absolute top-3 left-3 font-mono text-[10px] uppercase tracking-[0.2em] bg-bg-primary/80 px-2 py-1">Plate 01 / Engine bay</span>
+                </div>
+                <figcaption className="mt-4 font-mono text-[11px] uppercase tracking-[0.14em] text-text-muted leading-relaxed">
+                    "The details are not the details. They make the design." — Charles Eames
+                </figcaption>
+            </figure>
+        </div>
+    </section>
+);
 
 export default About;

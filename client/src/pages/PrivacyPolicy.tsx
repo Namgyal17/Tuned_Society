@@ -29,10 +29,10 @@ const PrivacyPolicy: React.FC = () => {
             {/* Header */}
             <section className="relative py-20 border-b border-white/5">
                 <div className="container-custom max-w-4xl">
-                    <Link to="/" className="inline-block mb-6 text-accent-red hover:text-white transition-colors uppercase tracking-widest text-sm font-bold">
+                    <Link to="/" className="inline-block mb-6 text-accent-red hover:text-text-primary transition-colors uppercase tracking-widest text-sm font-bold">
                         ← Back to Home
                     </Link>
-                    <h1 className="text-4xl md:text-6xl font-heading font-black italic uppercase text-white mb-6 leading-tight">
+                    <h1 className="text-4xl md:text-6xl font-heading display text-text-primary mb-6 leading-tight">
                         Privacy <span className="text-accent-red">Policy</span>
                     </h1>
                     <p className="text-lg text-text-secondary max-w-2xl font-light">
@@ -41,7 +41,7 @@ const PrivacyPolicy: React.FC = () => {
                         bookings — this is a plain-language account of what that requires from your data.
                     </p>
                     <p className="mt-6 font-display text-xs tracking-[0.2em] uppercase text-text-muted">
-                        Effective Date: <span className="text-white">{EFFECTIVE_DATE}</span>
+                        Effective Date: <span className="text-text-primary">{EFFECTIVE_DATE}</span>
                     </p>
                 </div>
             </section>
@@ -59,7 +59,7 @@ const PrivacyPolicy: React.FC = () => {
                                     <li key={s.id}>
                                         <a
                                             href={`#${s.id}`}
-                                            className="block pl-4 -ml-px border-l border-transparent hover:border-accent-red text-sm text-text-secondary hover:text-white transition-colors"
+                                            className="block pl-4 -ml-px border-l border-transparent hover:border-accent-red text-sm text-text-secondary hover:text-text-primary transition-colors"
                                         >
                                             <span className="text-accent-red font-display mr-1">{String(i + 1).padStart(2, '0')}</span> {s.label}
                                         </a>
@@ -79,22 +79,22 @@ const PrivacyPolicy: React.FC = () => {
                         </p>
                         <p className="text-text-secondary leading-relaxed text-lg mb-16">
                             For the purposes of India's Digital Personal Data Protection Act, 2023 ("DPDP
-                            Act"), <strong className="text-white">Tuned Society is the Data Fiduciary</strong> responsible
+                            Act"), <strong className="text-text-primary">Tuned Society is the Data Fiduciary</strong> responsible
                             for your personal data — the entity that decides why and how it is processed. By
                             creating an account, requesting an OTP, or otherwise using the app, you consent to
                             the collection and processing of your personal data as described in this policy.
                             You may withdraw that consent at any time as described in{' '}
-                            <a href="#your-rights" className="text-accent-red hover:text-white transition-colors">Your Rights &amp; Choices</a>,
+                            <a href="#your-rights" className="text-accent-red hover:text-text-primary transition-colors">Your Rights &amp; Choices</a>,
                             though withdrawal may mean we can no longer provide services that depend on that data.
                         </p>
 
                         {/* 1. Information We Collect */}
                         <div id="information-we-collect" className="mb-16 scroll-mt-28">
-                            <h2 className="text-3xl font-heading font-bold text-white mb-6 uppercase">
+                            <h2 className="text-3xl font-heading font-bold text-text-primary mb-6 uppercase">
                                 <span className="text-accent-red font-display mr-2">01</span>Information We Collect
                             </h2>
 
-                            <h3 className="text-white font-bold uppercase tracking-wide text-sm mb-3">Account &amp; Identity Information</h3>
+                            <h3 className="text-text-primary font-bold uppercase tracking-wide text-sm mb-3">Account &amp; Identity Information</h3>
                             <p className="text-text-secondary leading-relaxed mb-6">
                                 We use your mobile phone number as your primary login credential, verified by
                                 a one-time password (OTP) sent via SMS. When you sign up, we also collect a
@@ -102,7 +102,7 @@ const PrivacyPolicy: React.FC = () => {
                                 choose to add to your profile.
                             </p>
 
-                            <h3 className="text-white font-bold uppercase tracking-wide text-sm mb-3">Booking &amp; Vehicle Information</h3>
+                            <h3 className="text-text-primary font-bold uppercase tracking-wide text-sm mb-3">Booking &amp; Vehicle Information</h3>
                             <p className="text-text-secondary leading-relaxed mb-6">
                                 When you book an appointment with a garage, we collect your name, phone
                                 number, vehicle registration number, vehicle model, and any notes you add for
@@ -110,27 +110,27 @@ const PrivacyPolicy: React.FC = () => {
                                 service.
                             </p>
 
-                            <h3 className="text-white font-bold uppercase tracking-wide text-sm mb-3">Content You Share</h3>
+                            <h3 className="text-text-primary font-bold uppercase tracking-wide text-sm mb-3">Content You Share</h3>
                             <p className="text-text-secondary leading-relaxed mb-6">
                                 Posts, photos, videos, comments, likes, follows, and saves you create or make
                                 within the app are stored on our cloud storage (Amazon Web Services S3) and,
                                 depending on your privacy settings, shown to other users.
                             </p>
 
-                            <h3 className="text-white font-bold uppercase tracking-wide text-sm mb-3">Garage &amp; Vendor Information</h3>
+                            <h3 className="text-text-primary font-bold uppercase tracking-wide text-sm mb-3">Garage &amp; Vendor Information</h3>
                             <p className="text-text-secondary leading-relaxed mb-6">
                                 If you register a garage or vendor account, we additionally collect your
                                 business name, address, gallery photos, services, and pricing so customers can
                                 find and book with you.
                             </p>
 
-                            <h3 className="text-white font-bold uppercase tracking-wide text-sm mb-3">Marketplace Waitlist</h3>
+                            <h3 className="text-text-primary font-bold uppercase tracking-wide text-sm mb-3">Marketplace Waitlist</h3>
                             <p className="text-text-secondary leading-relaxed mb-6">
                                 If you join the waitlist for our upcoming marketplace, we collect your email
                                 address so we can notify you when it launches.
                             </p>
 
-                            <h3 className="text-white font-bold uppercase tracking-wide text-sm mb-3">Device &amp; Usage Information</h3>
+                            <h3 className="text-text-primary font-bold uppercase tracking-wide text-sm mb-3">Device &amp; Usage Information</h3>
                             <p className="text-text-secondary leading-relaxed mb-6">
                                 We automatically collect a push-notification token, device type, operating
                                 system, app version, IP address, and general usage data (such as which
@@ -140,7 +140,7 @@ const PrivacyPolicy: React.FC = () => {
 
                             <div className="bg-white/5 border-l-2 border-accent-red px-6 py-4">
                                 <p className="text-text-secondary text-sm leading-relaxed">
-                                    <span className="text-white font-bold">What we don't collect: </span>
+                                    <span className="text-text-primary font-bold">What we don't collect: </span>
                                     Tuned Society does not collect financial information (such as card or bank
                                     details), health records, biometric data, or any other category defined as
                                     sensitive personal data under Indian law. If we add payment features in the
@@ -153,7 +153,7 @@ const PrivacyPolicy: React.FC = () => {
 
                         {/* 2. How We Use It */}
                         <div id="how-we-use-it" className="mb-16 scroll-mt-28">
-                            <h2 className="text-3xl font-heading font-bold text-white mb-6 uppercase">
+                            <h2 className="text-3xl font-heading font-bold text-text-primary mb-6 uppercase">
                                 <span className="text-accent-red font-display mr-2">02</span>How We Use Your Information
                             </h2>
                             <p className="text-text-secondary leading-relaxed mb-6">We use the information we collect to:</p>
@@ -182,7 +182,7 @@ const PrivacyPolicy: React.FC = () => {
 
                         {/* 3. How We Share It */}
                         <div id="how-we-share-it" className="mb-16 scroll-mt-28">
-                            <h2 className="text-3xl font-heading font-bold text-white mb-6 uppercase">
+                            <h2 className="text-3xl font-heading font-bold text-text-primary mb-6 uppercase">
                                 <span className="text-accent-red font-display mr-2">03</span>How We Share Your Information
                             </h2>
                             <p className="text-text-secondary leading-relaxed mb-6">
@@ -192,7 +192,7 @@ const PrivacyPolicy: React.FC = () => {
 
                             <div className="space-y-6">
                                 <div className="bg-bg-card border border-white/5 p-6 rounded-xl">
-                                    <h4 className="text-white font-bold uppercase mb-2">With the garage you book</h4>
+                                    <h4 className="text-text-primary font-bold uppercase mb-2">With the garage you book</h4>
                                     <p className="text-text-secondary text-sm">
                                         Your name, phone number, and vehicle details are shared with the specific
                                         garage you book an appointment with, so they can prepare for and carry
@@ -200,7 +200,7 @@ const PrivacyPolicy: React.FC = () => {
                                     </p>
                                 </div>
                                 <div className="bg-bg-card border border-white/5 p-6 rounded-xl">
-                                    <h4 className="text-white font-bold uppercase mb-2">With service providers</h4>
+                                    <h4 className="text-text-primary font-bold uppercase mb-2">With service providers</h4>
                                     <p className="text-text-secondary text-sm">
                                         We use trusted infrastructure providers to run Tuned Society — including
                                         cloud hosting and media storage (Amazon Web Services), push notifications
@@ -210,7 +210,7 @@ const PrivacyPolicy: React.FC = () => {
                                     </p>
                                 </div>
                                 <div className="bg-bg-card border border-white/5 p-6 rounded-xl">
-                                    <h4 className="text-white font-bold uppercase mb-2">For legal reasons</h4>
+                                    <h4 className="text-text-primary font-bold uppercase mb-2">For legal reasons</h4>
                                     <p className="text-text-secondary text-sm">
                                         We may disclose information if required by law, legal process, or to
                                         protect the rights, property, or safety of Tuned Society, our users, or
@@ -218,7 +218,7 @@ const PrivacyPolicy: React.FC = () => {
                                     </p>
                                 </div>
                                 <div className="bg-bg-card border border-white/5 p-6 rounded-xl">
-                                    <h4 className="text-white font-bold uppercase mb-2">In a business transfer</h4>
+                                    <h4 className="text-text-primary font-bold uppercase mb-2">In a business transfer</h4>
                                     <p className="text-text-secondary text-sm">
                                         If Tuned Society is involved in a merger, acquisition, or sale of assets,
                                         your information may be transferred as part of that transaction, subject
@@ -232,7 +232,7 @@ const PrivacyPolicy: React.FC = () => {
 
                         {/* 4. Push Notifications */}
                         <div id="push-notifications" className="mb-16 scroll-mt-28">
-                            <h2 className="text-3xl font-heading font-bold text-white mb-6 uppercase">
+                            <h2 className="text-3xl font-heading font-bold text-text-primary mb-6 uppercase">
                                 <span className="text-accent-red font-display mr-2">04</span>Push Notifications
                             </h2>
                             <p className="text-text-secondary leading-relaxed">
@@ -247,7 +247,7 @@ const PrivacyPolicy: React.FC = () => {
 
                         {/* 5. Data Retention */}
                         <div id="data-retention" className="mb-16 scroll-mt-28">
-                            <h2 className="text-3xl font-heading font-bold text-white mb-6 uppercase">
+                            <h2 className="text-3xl font-heading font-bold text-text-primary mb-6 uppercase">
                                 <span className="text-accent-red font-display mr-2">05</span>Data Retention
                             </h2>
                             <p className="text-text-secondary leading-relaxed">
@@ -263,7 +263,7 @@ const PrivacyPolicy: React.FC = () => {
 
                         {/* 6. Data Security */}
                         <div id="data-security" className="mb-16 scroll-mt-28">
-                            <h2 className="text-3xl font-heading font-bold text-white mb-6 uppercase">
+                            <h2 className="text-3xl font-heading font-bold text-text-primary mb-6 uppercase">
                                 <span className="text-accent-red font-display mr-2">06</span>Data Security
                             </h2>
                             <p className="text-text-secondary leading-relaxed mb-6">
@@ -285,7 +285,7 @@ const PrivacyPolicy: React.FC = () => {
 
                         {/* 7. Your Rights */}
                         <div id="your-rights" className="mb-16 scroll-mt-28">
-                            <h2 className="text-3xl font-heading font-bold text-white mb-6 uppercase">
+                            <h2 className="text-3xl font-heading font-bold text-text-primary mb-6 uppercase">
                                 <span className="text-accent-red font-display mr-2">07</span>Your Rights &amp; Choices
                             </h2>
                             <p className="text-text-secondary leading-relaxed mb-6">
@@ -312,9 +312,9 @@ const PrivacyPolicy: React.FC = () => {
                             </div>
                             <p className="text-text-secondary leading-relaxed mt-6">
                                 To exercise any of these rights, contact us using the details in the{' '}
-                                <a href="#contact" className="text-accent-red hover:text-white transition-colors">Contact Us</a> section, or
+                                <a href="#contact" className="text-accent-red hover:text-text-primary transition-colors">Contact Us</a> section, or
                                 reach our Grievance Officer directly as described in{' '}
-                                <a href="#grievance-redressal" className="text-accent-red hover:text-white transition-colors">Grievance Redressal</a> below.
+                                <a href="#grievance-redressal" className="text-accent-red hover:text-text-primary transition-colors">Grievance Redressal</a> below.
                             </p>
                         </div>
 
@@ -322,7 +322,7 @@ const PrivacyPolicy: React.FC = () => {
 
                         {/* 8. Children's Privacy */}
                         <div id="childrens-privacy" className="mb-16 scroll-mt-28">
-                            <h2 className="text-3xl font-heading font-bold text-white mb-6 uppercase">
+                            <h2 className="text-3xl font-heading font-bold text-text-primary mb-6 uppercase">
                                 <span className="text-accent-red font-display mr-2">08</span>Children's Privacy
                             </h2>
                             <p className="text-text-secondary leading-relaxed">
@@ -337,7 +337,7 @@ const PrivacyPolicy: React.FC = () => {
 
                         {/* 9. Third-Party Links */}
                         <div id="third-party-links" className="mb-16 scroll-mt-28">
-                            <h2 className="text-3xl font-heading font-bold text-white mb-6 uppercase">
+                            <h2 className="text-3xl font-heading font-bold text-text-primary mb-6 uppercase">
                                 <span className="text-accent-red font-display mr-2">09</span>Third-Party Links &amp; Services
                             </h2>
                             <p className="text-text-secondary leading-relaxed">
@@ -352,7 +352,7 @@ const PrivacyPolicy: React.FC = () => {
 
                         {/* 10. International Transfers */}
                         <div id="international-transfers" className="mb-16 scroll-mt-28">
-                            <h2 className="text-3xl font-heading font-bold text-white mb-6 uppercase">
+                            <h2 className="text-3xl font-heading font-bold text-text-primary mb-6 uppercase">
                                 <span className="text-accent-red font-display mr-2">10</span>International Data Transfers
                             </h2>
                             <p className="text-text-secondary leading-relaxed">
@@ -366,7 +366,7 @@ const PrivacyPolicy: React.FC = () => {
 
                         {/* 11. Grievance Redressal */}
                         <div id="grievance-redressal" className="mb-16 scroll-mt-28">
-                            <h2 className="text-3xl font-heading font-bold text-white mb-6 uppercase">
+                            <h2 className="text-3xl font-heading font-bold text-text-primary mb-6 uppercase">
                                 <span className="text-accent-red font-display mr-2">11</span>Grievance Redressal
                             </h2>
                             <p className="text-text-secondary leading-relaxed mb-6">
@@ -378,8 +378,8 @@ const PrivacyPolicy: React.FC = () => {
                                 within 30 days.
                             </p>
                             <div className="inline-block px-6 py-4 bg-white/5 border-l-2 border-accent-red">
-                                <p className="text-white font-bold">Grievance Officer — Tuned Society</p>
-                                <a href="mailto:tunedsociety7@gmail.com" className="text-accent-red hover:text-white transition-colors">
+                                <p className="text-text-primary font-bold">Grievance Officer — Tuned Society</p>
+                                <a href="mailto:tunedsociety7@gmail.com" className="text-accent-red hover:text-text-primary transition-colors">
                                     tunedsociety7@gmail.com
                                 </a>
                             </div>
@@ -389,7 +389,7 @@ const PrivacyPolicy: React.FC = () => {
 
                         {/* 12. Changes */}
                         <div id="changes" className="mb-16 scroll-mt-28">
-                            <h2 className="text-3xl font-heading font-bold text-white mb-6 uppercase">
+                            <h2 className="text-3xl font-heading font-bold text-text-primary mb-6 uppercase">
                                 <span className="text-accent-red font-display mr-2">12</span>Changes to This Policy
                             </h2>
                             <p className="text-text-secondary leading-relaxed">
@@ -404,7 +404,7 @@ const PrivacyPolicy: React.FC = () => {
 
                         {/* 13. Contact */}
                         <div id="contact" className="scroll-mt-28">
-                            <h2 className="text-3xl font-heading font-bold text-white mb-6 uppercase">
+                            <h2 className="text-3xl font-heading font-bold text-text-primary mb-6 uppercase">
                                 <span className="text-accent-red font-display mr-2">13</span>Contact Us
                             </h2>
                             <p className="text-text-secondary leading-relaxed mb-6">
@@ -412,8 +412,8 @@ const PrivacyPolicy: React.FC = () => {
                                 reach out to us:
                             </p>
                             <div className="inline-block px-6 py-4 bg-white/5 border-l-2 border-accent-red">
-                                <p className="text-white font-bold">Tuned Society</p>
-                                <a href="mailto:tunedsociety7@gmail.com" className="text-accent-red hover:text-white transition-colors">
+                                <p className="text-text-primary font-bold">Tuned Society</p>
+                                <a href="mailto:tunedsociety7@gmail.com" className="text-accent-red hover:text-text-primary transition-colors">
                                     tunedsociety7@gmail.com
                                 </a>
                             </div>

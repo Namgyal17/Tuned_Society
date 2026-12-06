@@ -1,103 +1,82 @@
 import React, { useState, useEffect } from 'react';
-import { Link, useNavigate, useLocation } from 'react-router-dom';
+import { Link, NavLink, useNavigate, useLocation } from 'react-router-dom';
 import logo from '../assets/logo.jpg';
 
 const Navbar: React.FC = () => {
     const [scrolled, setScrolled] = useState(false);
-    const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
+    const [open, setOpen] = useState(false);
     const navigate = useNavigate();
     const location = useLocation();
 
     useEffect(() => {
-        const handleScroll = () => {
-            setScrolled(window.scrollY > 50);
-        };
-        window.addEventListener('scroll', handleScroll);
-        return () => window.removeEventListener('scroll', handleScroll);
+        const onScroll = () => setScrolled(window.scrollY > 24);
+        onScroll();
+        window.addEventListener('scroll', onScroll, { passive: true });
+        return () => window.removeEventListener('scroll', onScroll);
     }, []);
 
-    // "About"/"Services"/"Consultation" are sections on the landing page, so
-    // they only make sense to scroll to once we're actually on it — from any
-    // other route (e.g. Privacy Policy) we navigate home first, then scroll.
-    const scrollToSection = (id: string) => {
+    useEffect(() => { setOpen(false); }, [location.pathname]);
+    useEffect(() => {
+        document.body.style.overflow = open ? 'hidden' : '';
+        return () => { document.body.style.overflow = ''; };
+    }, [open]);
+
+    // Sections live on the landing page; from other routes go home first.
+    const goTo = (id: string) => {
+        setOpen(false);
         if (location.pathname !== '/') {
             navigate('/');
-            setTimeout(() => {
-                document.getElementById(id)?.scrollIntoView({ behavior: 'smooth' });
-            }, 100);
+            setTimeout(() => document.getElementById(id)?.scrollIntoView({ behavior: 'smooth' }), 120);
         } else {
             document.getElementById(id)?.scrollIntoView({ behavior: 'smooth' });
         }
-        setMobileMenuOpen(false);
     };
 
-    return (
-        <nav className={`fixed w-full z-50 transition-all duration-300 ${scrolled ? 'py-4 bg-bg-primary/95 backdrop-blur-md shadow-lg border-b border-white/5' : 'py-6 bg-transparent'}`}>
-            <div className="container-custom flex justify-between items-center">
-                <a href="#" className="flex items-center gap-3 group" onClick={(e) => { e.preventDefault(); window.scrollTo({ top: 0, behavior: 'smooth' }); }}>
-                    <img src={logo} alt="Tuned Society" className="w-12 h-12 rounded-full object-cover border-2 border-accent-red/20 group-hover:border-accent-red group-hover:shadow-glow transition-all duration-300" />
-                    <div className="flex flex-col">
-                        <span className="font-heading font-bold text-xl tracking-wider text-white">TUNED SOCIETY</span>
-                        <span className="text-[10px] text-text-muted tracking-[0.2em] font-medium group-hover:text-accent-red transition-colors">EST. 2025</span>
-                    </div>
-                </a>
+    const linkCls = 'font-mono text-[11px] uppercase tracking-[0.18em] text-text-secondary hover:text-text-primary transition-colors';
 
-                {/* Desktop Menu */}
-                <div className="hidden md:flex items-center gap-8">
-                    {['About', 'Services', 'Consultation'].map((item) => (
-                        <button
-                            key={item}
-                            onClick={() => scrollToSection(item.toLowerCase())}
-                            className="font-heading font-semibold text-sm uppercase tracking-wider text-text-secondary hover:text-white hover:text-accent-red transition-all duration-300 relative after:content-[''] after:absolute after:w-0 after:h-0.5 after:bg-accent-red after:bottom-[-4px] after:left-0 after:transition-all after:duration-300 hover:after:w-full"
-                        >
-                            {item}
-                        </button>
-                    ))}
-                    <Link
-                        to="/privacy-policy"
-                        className="font-heading font-semibold text-sm uppercase tracking-wider text-text-secondary hover:text-white hover:text-accent-red transition-all duration-300 relative after:content-[''] after:absolute after:w-0 after:h-0.5 after:bg-accent-red after:bottom-[-4px] after:left-0 after:transition-all after:duration-300 hover:after:w-full"
-                    >
-                        Privacy
+    return (
+        <>
+            <header className={`fixed inset-x-0 top-0 z-50 transition-colors duration-300 ${scrolled || open ? 'bg-bg-primary/90 backdrop-blur-md border-b border-line' : 'border-b border-transparent'}`}>
+                <div className="container-custom h-16 md:h-20 flex items-center justify-between">
+                    <Link to="/" className="flex items-center gap-3" aria-label="Tuned Society home">
+                        <img src={logo} alt="" className="w-9 h-9 object-cover rounded-full" />
+                        <span className="font-heading font-extrabold uppercase text-lg leading-none tracking-tight" style={{ fontStretch: '80%' }}>
+                            Tuned Society
+                        </span>
                     </Link>
+
+                    <nav className="hidden md:flex items-center gap-9" aria-label="Primary">
+                        <button onClick={() => goTo('about')} className={linkCls}><span className="text-accent-red mr-2">01</span>About</button>
+                        <button onClick={() => goTo('services')} className={linkCls}><span className="text-accent-red mr-2">02</span>Services</button>
+                        <NavLink to="/events" className={({ isActive }) => `${linkCls} ${isActive ? '!text-text-primary' : ''}`}><span className="text-accent-red mr-2">03</span>Events</NavLink>
+                        <button onClick={() => goTo('consultation')} className={linkCls}><span className="text-accent-red mr-2">04</span>Consultation</button>
+                        <NavLink to="/privacy-policy" className={linkCls}>Privacy</NavLink>
+                        <button onClick={() => (window as any).openConsultationModal?.()} className="btn btn-primary !py-2.5 !px-5">Start Build</button>
+                    </nav>
+
                     <button
-                        onClick={() => (window as any).openConsultationModal && (window as any).openConsultationModal()}
-                        className="btn btn-primary px-6 py-2 text-sm"
+                        className="md:hidden font-mono text-[11px] uppercase tracking-[0.18em]"
+                        onClick={() => setOpen(o => !o)}
+                        aria-expanded={open}
+                        aria-label="Toggle menu"
                     >
-                        Start Build
+                        {open ? 'Close ✕' : 'Menu ☰'}
                     </button>
                 </div>
+            </header>
 
-                {/* Mobile Toggle */}
-                <button
-                    className="md:hidden text-white text-2xl"
-                    onClick={() => setMobileMenuOpen(!mobileMenuOpen)}
-                >
-                    {mobileMenuOpen ? '✕' : '☰'}
-                </button>
+            {/* Mobile overlay */}
+            <div className={`md:hidden fixed inset-0 z-40 bg-bg-primary pt-24 px-5 transition-opacity duration-300 ${open ? 'opacity-100' : 'opacity-0 pointer-events-none'}`}>
+                <ul className="divide-y divide-[color:var(--color-line,rgba(243,239,230,.12))] border-y border-line">
+                    <li><button onClick={() => goTo('about')} className="w-full flex items-baseline gap-4 py-5 text-left"><span className="font-mono text-xs text-accent-red">01</span><span className="display text-5xl">About</span></button></li>
+                    <li><button onClick={() => goTo('services')} className="w-full flex items-baseline gap-4 py-5 text-left"><span className="font-mono text-xs text-accent-red">02</span><span className="display text-5xl">Services</span></button></li>
+                    <li><Link to="/events" className="flex items-baseline gap-4 py-5"><span className="font-mono text-xs text-accent-red">03</span><span className="display text-5xl">Events</span></Link></li>
+                    <li><button onClick={() => goTo('consultation')} className="w-full flex items-baseline gap-4 py-5 text-left"><span className="font-mono text-xs text-accent-red">04</span><span className="display text-5xl">Consultation</span></button></li>
+                    <li><Link to="/privacy-policy" className="flex items-baseline gap-4 py-5"><span className="font-mono text-xs text-accent-red">05</span><span className="display text-5xl">Privacy</span></Link></li>
+                </ul>
+                <button onClick={() => { setOpen(false); (window as any).openConsultationModal?.(); }} className="btn btn-primary w-full mt-8">Start Build</button>
             </div>
-
-            {/* Mobile Menu */}
-            <div className={`md:hidden absolute top-full left-0 w-full bg-bg-primary border-b border-white/10 overflow-hidden transition-all duration-300 ${mobileMenuOpen ? 'max-h-96 py-6' : 'max-h-0 py-0'}`}>
-                <div className="flex flex-col items-center gap-6">
-                    {['About', 'Services', 'Consultation'].map((item) => (
-                        <button
-                            key={item}
-                            onClick={() => scrollToSection(item.toLowerCase())}
-                            className="font-heading font-bold text-lg uppercase tracking-wider text-white"
-                        >
-                            {item}
-                        </button>
-                    ))}
-                    <Link
-                        to="/privacy-policy"
-                        onClick={() => setMobileMenuOpen(false)}
-                        className="font-heading font-bold text-lg uppercase tracking-wider text-white"
-                    >
-                        Privacy
-                    </Link>
-                </div>
-            </div>
-        </nav>
+        </>
     );
 };
 

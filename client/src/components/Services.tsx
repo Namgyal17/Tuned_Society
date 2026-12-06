@@ -1,4 +1,4 @@
-import React, { useRef } from 'react';
+import React, { useState } from 'react';
 import { Link } from 'react-router-dom';
 import tuningImg from '../assets/services/tuning.jpg';
 import suspensionImg from '../assets/services/suspension.jpg';
@@ -7,126 +7,65 @@ import exhaustImg from '../assets/services/exhaust.jpg';
 import aestheticsImg from '../assets/services/aesthetics.jpg';
 import brakesImg from '../assets/services/brakes.jpg';
 
+const services = [
+    { title: 'Performance Tuning', to: '/performance-tuning', image: tuningImg, description: 'ECU remaps, piggybacks and standalone management for maximum power and efficiency.', tags: ['ECU Remap', 'Stage 1/2/3', 'Dyno Tuning'] },
+    { title: 'Suspension & Handling', to: '/suspension-handling', image: suspensionImg, description: "Coilovers, lowering springs and chassis bracing to make your car handle like it's on rails.", tags: ['Coilovers', 'Air Suspension', 'Sway Bars'] },
+    { title: 'Wheels & Tires', to: '/wheels-tires', image: wheelsImg, description: 'The perfect fitment. Flow-formed wheels, sticky tires and precision alignment.', tags: ['Alloys', 'Semi-Slicks', 'Stance Setup'] },
+    { title: 'Exhaust Systems', to: '/exhaust-systems', image: exhaustImg, description: 'Headers, valvetronic systems and cat-backs for that perfect auditory experience.', tags: ['Full System', 'Downpipes', 'Valvetronic'] },
+    { title: 'Aesthetics & Aero', to: '/aesthetics-aero', image: aestheticsImg, description: 'Body kits, spoilers, diffusers and wraps to turn heads at every signal.', tags: ['Body Kits', 'Wraps', 'Carbon Fiber'] },
+    { title: 'Braking Systems', to: '/braking-systems', image: brakesImg, description: 'Big brake kits, slotted rotors and performance pads for confident stopping power.', tags: ['Big Brake Kits', 'Steel Lines', 'Ceramic Pads'] },
+];
+
 const Services: React.FC = () => {
-    const scrollContainerRef = useRef<HTMLDivElement>(null);
-
-    const services = [
-        {
-            title: "Performance Tuning",
-            image: tuningImg,
-            description: "ECU remaps, piggybacks, and standalone management for maximum power and efficiency.",
-            tags: ["ECU Remap", "Stage 1/2/3", "Dyno Tuning"]
-        },
-        {
-            title: "Suspension & Handling",
-            image: suspensionImg,
-            description: "Coilovers, lowering springs, and chassis bracing to make your car handle like it's on rails.",
-            tags: ["Coilovers", "Air Suspension", "Sway Bars"]
-        },
-        {
-            title: "Wheels & Tires",
-            image: wheelsImg,
-            description: "The perfect fitment. Flow-formed wheels, sticky tires, and precision alignment.",
-            tags: ["Alloys", "Semi-Slicks", "Stance Setup"]
-        },
-        {
-            title: "Exhaust Systems",
-            image: exhaustImg,
-            description: "Headers, valvetronic systems, and cat-backs for that perfect auditory experience.",
-            tags: ["Full System", "Downpipes", "Valvetronic"]
-        },
-        {
-            title: "Aesthetics & Aero",
-            image: aestheticsImg,
-            description: "Body kits, spoilers, diffusers, and wraps to turn heads at every signal.",
-            tags: ["Body Kits", "Wraps", "Carbon Fiber"]
-        },
-        {
-            title: "Braking Systems",
-            image: brakesImg,
-            description: "Big brake kits, slotted rotors, and performance pads for confident stopping power.",
-            tags: ["Big Brake Kits", "Steel Lines", "Ceramic Pads"]
-        }
-    ];
-
-    const scroll = (direction: 'left' | 'right') => {
-        if (scrollContainerRef.current) {
-            const scrollAmount = 400;
-            const newScrollLeft = direction === 'left'
-                ? scrollContainerRef.current.scrollLeft - scrollAmount
-                : scrollContainerRef.current.scrollLeft + scrollAmount;
-
-            scrollContainerRef.current.scrollTo({
-                left: newScrollLeft,
-                behavior: 'smooth'
-            });
-        }
-    };
+    const [active, setActive] = useState(0);
 
     return (
-        <section id="services" className="py-24 bg-bg-primary relative">
+        <section id="services" className="py-24 md:py-36 border-b border-line">
             <div className="container-custom">
-                <div className="flex justify-between items-end mb-12">
-                    <div>
-                        <h2 className="text-4xl md:text-6xl font-heading font-black italic uppercase text-white mb-2 leading-tight drop-shadow-2xl">
-                            OUR <span className="text-accent-red animate-pulse-slow">EXPERIENCE</span>
-                        </h2>
-                        <p className="text-text-muted">What we can help you build.</p>
-                    </div>
-                    <div className="flex gap-4">
-                        <button onClick={() => scroll('left')} className="w-12 h-12 rounded-full border border-white/10 flex items-center justify-center hover:bg-white/5 hover:border-accent-red transition-all text-white">←</button>
-                        <button onClick={() => scroll('right')} className="w-12 h-12 rounded-full border border-white/10 flex items-center justify-center hover:bg-white/5 hover:border-accent-red transition-all text-white">→</button>
-                    </div>
+                <div className="reveal mb-14 md:mb-20">
+                    <p className="eyebrow eyebrow-red mb-8">02 — Services</p>
+                    <h2 className="display text-[clamp(3rem,8vw,7.5rem)]">Our <span className="text-accent-red">experience</span></h2>
+                    <p className="mt-6 text-text-secondary max-w-md">What we can help you build. Six disciplines, one plan.</p>
                 </div>
 
-                <div
-                    ref={scrollContainerRef}
-                    className="flex gap-8 overflow-x-auto pb-8 snap-x snap-mandatory scrollbar-hide"
-                    style={{ scrollbarWidth: 'none', msOverflowStyle: 'none' }}
-                >
-                    {services.map((service, index) => (
-                        <div
-                            key={index}
-                            className="min-w-[350px] md:min-w-[400px] snap-center bg-bg-card border border-white/5 rounded-xl overflow-hidden hover:border-accent-red/30 transition-all duration-300 group flex flex-col"
-                        >
-                            <Link
-                                to={service.title === "Performance Tuning" ? "/performance-tuning" : service.title === "Suspension & Handling" ? "/suspension-handling" : service.title === "Wheels & Tires" ? "/wheels-tires" : service.title === "Exhaust Systems" ? "/exhaust-systems" : service.title === "Aesthetics & Aero" ? "/aesthetics-aero" : service.title === "Braking Systems" ? "/braking-systems" : "#"}
-                                className={`flex flex-col h-full ${(service.title === "Performance Tuning" || service.title === "Suspension & Handling" || service.title === "Wheels & Tires" || service.title === "Exhaust Systems" || service.title === "Aesthetics & Aero" || service.title === "Braking Systems") ? "cursor-pointer" : "cursor-default"}`}
-                                onClick={(e) => {
-                                    if (service.title !== "Performance Tuning" && service.title !== "Suspension & Handling" && service.title !== "Wheels & Tires" && service.title !== "Exhaust Systems" && service.title !== "Aesthetics & Aero" && service.title !== "Braking Systems") {
-                                        e.preventDefault();
-                                    }
-                                }}
-                            >
-                                <div className="relative h-64 overflow-hidden">
-                                    <img
-                                        src={service.image}
-                                        alt={service.title}
-                                        className="w-full h-full object-cover transition-transform duration-700 group-hover:scale-110"
-                                    />
-                                    <div className="absolute inset-0 bg-gradient-to-t from-bg-card via-transparent to-transparent opacity-80"></div>
-                                </div>
-
-                                <div className="p-8 pt-4 flex-grow flex flex-col">
-                                    <h3 className="text-2xl md:text-3xl font-black italic uppercase font-heading text-white mb-4 leading-tight drop-shadow-lg">
-                                        {service.title.split(' ')[0]} <span className="text-accent-red animate-pulse-slow">
-                                            {service.title.split(' ').slice(1).join(' ')}
-                                        </span>
-                                    </h3>
-                                    <p className="text-text-secondary leading-relaxed mb-6 flex-grow">
-                                        {service.description}
-                                    </p>
-                                    <div className="flex flex-wrap gap-2 mt-auto">
-                                        {service.tags.map(tag => (
-                                            <span key={tag} className="text-xs font-semibold px-3 py-1 bg-white/5 rounded-full text-text-muted uppercase tracking-wide border border-white/5 group-hover:border-accent-red/20 transition-colors">
-                                                {tag}
-                                            </span>
-                                        ))}
+                <div className="grid lg:grid-cols-12 gap-10">
+                    <ol className="lg:col-span-7 border-t border-line reveal">
+                        {services.map((s, i) => (
+                            <li key={s.title} className="border-b border-line">
+                                <Link
+                                    to={s.to}
+                                    onMouseEnter={() => setActive(i)}
+                                    onFocus={() => setActive(i)}
+                                    className="group grid grid-cols-[2.5rem_1fr_auto] md:grid-cols-[4rem_1fr_auto] items-start gap-4 py-6 md:py-8"
+                                >
+                                    <span className="font-mono text-xs text-text-muted pt-2 md:pt-3 group-hover:text-accent-red transition-colors">0{i + 1}</span>
+                                    <div>
+                                        <h3 className="display text-4xl md:text-6xl transition-transform duration-300 group-hover:translate-x-2">{s.title}</h3>
+                                        <p className="mt-3 text-text-secondary text-sm max-w-md">{s.description}</p>
+                                        <div className="mt-4 flex flex-wrap gap-x-4 gap-y-1">
+                                            {s.tags.map(t => <span key={t} className="font-mono text-[10px] uppercase tracking-[0.16em] text-text-muted">{t}</span>)}
+                                        </div>
+                                        <img src={s.image} alt="" className="lg:hidden mt-5 w-full aspect-[16/9] object-cover grayscale" loading="lazy" />
                                     </div>
-                                </div>
-                            </Link>
+                                    <span className="font-mono text-xl pt-1 md:pt-2 transition-transform duration-300 group-hover:translate-x-1 group-hover:text-accent-red">→</span>
+                                </Link>
+                            </li>
+                        ))}
+                    </ol>
+
+                    <div className="hidden lg:block lg:col-span-5">
+                        <div className="sticky top-28 aspect-[4/5] overflow-hidden border border-line">
+                            {services.map((s, i) => (
+                                <img
+                                    key={s.title} src={s.image} alt={s.title} loading="lazy"
+                                    className={`absolute inset-0 w-full h-full object-cover transition-opacity duration-500 ${i === active ? 'opacity-100' : 'opacity-0'}`}
+                                />
+                            ))}
+                            <div className="absolute bottom-0 inset-x-0 p-4 bg-gradient-to-t from-black/80 to-transparent flex justify-between font-mono text-[10px] uppercase tracking-[0.2em]">
+                                <span>Plate 0{active + 1}</span><span>{services[active].title}</span>
+                            </div>
                         </div>
-                    ))}
+                    </div>
                 </div>
             </div>
         </section>

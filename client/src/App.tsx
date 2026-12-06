@@ -1,4 +1,5 @@
 import { useEffect } from 'react';
+import useReveal from './hooks/useReveal';
 import { Routes, Route } from 'react-router-dom';
 import Navbar from './components/Navbar';
 import Hero from './components/Hero';
@@ -16,6 +17,10 @@ import ExhaustInfo from './pages/ExhaustInfo';
 import AestheticsInfo from './pages/AestheticsInfo';
 import BrakingInfo from './pages/BrakingInfo';
 import PrivacyPolicy from './pages/PrivacyPolicy';
+import EventsShowcase from './components/EventsShowcase';
+import Events from './pages/Events';
+import EventDetail from './pages/EventDetail';
+import MyTickets from './pages/MyTickets';
 
 function LandingPage() {
   return (
@@ -23,6 +28,7 @@ function LandingPage() {
       <Hero />
       <About />
       <Services />
+      <EventsShowcase />
       <Consultation />
       <JoinTheCult />
     </>
@@ -30,6 +36,7 @@ function LandingPage() {
 }
 
 function App() {
+  useReveal();
   // Global modal opener hack to match legacy behavior
   useEffect(() => {
     (window as any).openConsultationModal = () => {
@@ -43,7 +50,7 @@ function App() {
   }, []);
 
   return (
-    <div className="min-h-screen bg-bg-primary text-text-primary font-primary selection:bg-accent-red selection:text-white">
+    <div className="min-h-screen bg-bg-primary text-text-primary font-primary">
       <Navbar />
       <main>
         <Routes>
@@ -55,6 +62,9 @@ function App() {
           <Route path="/aesthetics-aero" element={<AestheticsInfo />} />
           <Route path="/braking-systems" element={<BrakingInfo />} />
           <Route path="/privacy-policy" element={<PrivacyPolicy />} />
+          <Route path="/events" element={<Events />} />
+          <Route path="/events/my-tickets" element={<MyTickets />} />
+          <Route path="/events/:slug" element={<EventDetail />} />
         </Routes>
       </main>
       <Footer />

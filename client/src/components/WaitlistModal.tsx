@@ -67,7 +67,7 @@ const WaitlistModal: React.FC = () => {
             <div className="relative bg-[#0a0a0a] w-full max-w-md flex flex-col overflow-hidden rounded-2xl border border-white/10 shadow-[0_0_50px_-12px_rgba(220,38,38,0.2)] animate-fadeInUp">
                 <button
                     onClick={close}
-                    className="absolute top-6 right-6 text-white/30 hover:text-white transition-colors w-8 h-8 flex items-center justify-center rounded-full hover:bg-white/5"
+                    className="absolute top-6 right-6 text-text-primary/30 hover:text-text-primary transition-colors w-8 h-8 flex items-center justify-center rounded-full hover:bg-white/5"
                 >
                     ✕
                 </button>
@@ -80,7 +80,7 @@ const WaitlistModal: React.FC = () => {
                                     <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M5 13l4 4L19 7" />
                                 </svg>
                             </div>
-                            <h3 className="text-2xl font-heading font-black text-white italic uppercase mb-2">You're on the list!</h3>
+                            <h3 className="text-2xl font-heading display text-text-primary mb-2">You're on the list!</h3>
                             <p className="text-text-muted text-sm mb-8">Thanks for joining, {formData.name.split(' ')[0]}. We'll email you the moment Tuned Society opens up.</p>
                             <button onClick={close} className="btn btn-secondary min-w-[140px]">
                                 Close
@@ -88,7 +88,7 @@ const WaitlistModal: React.FC = () => {
                         </div>
                     ) : (
                         <>
-                            <h2 className="text-3xl font-heading font-black text-white italic uppercase tracking-wider mb-1">
+                            <h2 className="text-3xl font-heading display text-text-primary tracking-wider mb-1">
                                 Join the <span className="text-accent-red">Waitlist</span>
                             </h2>
                             <p className="text-text-muted text-sm mb-8">Be first in line when we launch.</p>
@@ -98,7 +98,7 @@ const WaitlistModal: React.FC = () => {
                                     <label className="block text-xs font-bold text-accent-red uppercase tracking-wider mb-2">Name</label>
                                     <input
                                         type="text"
-                                        className="w-full bg-white/5 border border-white/10 rounded-lg p-4 text-white placeholder-white/20 focus:border-accent-red focus:bg-white/10 focus:outline-none transition-all"
+                                        className="w-full bg-white/5 border border-white/10 rounded-lg p-4 text-text-primary placeholder-white/20 focus:border-accent-red focus:bg-white/10 focus:outline-none transition-all"
                                         placeholder="Enter your name"
                                         value={formData.name}
                                         onChange={(e) => setFormData({ ...formData, name: e.target.value })}
@@ -109,7 +109,7 @@ const WaitlistModal: React.FC = () => {
                                     <label className="block text-xs font-bold text-accent-red uppercase tracking-wider mb-2">Email Address</label>
                                     <input
                                         type="email"
-                                        className="w-full bg-white/5 border border-white/10 rounded-lg p-4 text-white placeholder-white/20 focus:border-accent-red focus:bg-white/10 focus:outline-none transition-all"
+                                        className="w-full bg-white/5 border border-white/10 rounded-lg p-4 text-text-primary placeholder-white/20 focus:border-accent-red focus:bg-white/10 focus:outline-none transition-all"
                                         placeholder="you@example.com"
                                         value={formData.email}
                                         onChange={(e) => setFormData({ ...formData, email: e.target.value })}
@@ -122,14 +122,14 @@ const WaitlistModal: React.FC = () => {
                                         <button
                                             type="button"
                                             onClick={() => setFormData({ ...formData, interested: true })}
-                                            className={`p-3 rounded-lg border font-bold text-sm uppercase tracking-wide transition-all ${formData.interested === true ? 'bg-accent-red border-accent-red text-white' : 'bg-white/5 border-white/10 text-white/60 hover:border-white/30'}`}
+                                            className={`p-3 rounded-lg border font-bold text-sm uppercase tracking-wide transition-all ${formData.interested === true ? 'bg-accent-red border-accent-red text-text-primary' : 'bg-white/5 border-white/10 text-text-primary/60 hover:border-white/30'}`}
                                         >
                                             Yes
                                         </button>
                                         <button
                                             type="button"
                                             onClick={() => setFormData({ ...formData, interested: false })}
-                                            className={`p-3 rounded-lg border font-bold text-sm uppercase tracking-wide transition-all ${formData.interested === false ? 'bg-white/20 border-white/40 text-white' : 'bg-white/5 border-white/10 text-white/60 hover:border-white/30'}`}
+                                            className={`p-3 rounded-lg border font-bold text-sm uppercase tracking-wide transition-all ${formData.interested === false ? 'bg-white/20 border-white/40 text-text-primary' : 'bg-white/5 border-white/10 text-text-primary/60 hover:border-white/30'}`}
                                         >
                                             No
                                         </button>

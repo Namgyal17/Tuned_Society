@@ -137,7 +137,7 @@ const ConsultationModal: React.FC = () => {
             <div className="relative bg-[#0a0a0a] w-full max-w-4xl max-h-[90vh] flex flex-col overflow-hidden rounded-2xl border border-white/10 shadow-[0_0_50px_-12px_rgba(220,38,38,0.2)] animate-fadeInUp">
                 <button
                     onClick={close}
-                    className="absolute top-6 right-6 text-white/30 hover:text-white transition-colors w-8 h-8 flex items-center justify-center rounded-full hover:bg-white/5"
+                    className="absolute top-6 right-6 text-text-primary/30 hover:text-text-primary transition-colors w-8 h-8 flex items-center justify-center rounded-full hover:bg-white/5"
                 >
                     ✕
                 </button>
@@ -146,12 +146,12 @@ const ConsultationModal: React.FC = () => {
                 <div className="px-8 pt-8 pb-6 shrink-0 z-10 bg-[#0a0a0a]">
                     <div className="flex justify-between items-end mb-6">
                         <div>
-                            <h2 className="text-3xl font-heading font-black text-white italic uppercase tracking-wider">
+                            <h2 className="text-3xl font-heading display text-text-primary tracking-wider">
                                 Build <span className="text-accent-red">Consultation</span>
                             </h2>
                             <p className="text-text-muted text-sm mt-1">Let's blueprint your dream build.</p>
                         </div>
-                        <span className="text-white/40 font-mono text-sm">STEP {currentStep.toString().padStart(2, '0')} / {totalSteps.toString().padStart(2, '0')}</span>
+                        <span className="text-text-primary/40 font-mono text-sm">STEP {currentStep.toString().padStart(2, '0')} / {totalSteps.toString().padStart(2, '0')}</span>
                     </div>
 
                     {/* Segmented Progress Bar */}
@@ -168,19 +168,19 @@ const ConsultationModal: React.FC = () => {
                 {loading ? (
                     <div className="flex flex-col items-center justify-center py-24 space-y-4">
                         <div className="w-12 h-12 border-2 border-accent-red border-t-transparent rounded-full animate-spin"></div>
-                        <p className="text-white/50 animate-pulse">Loading configuration data...</p>
+                        <p className="text-text-primary/50 animate-pulse">Loading configuration data...</p>
                     </div>
                 ) : error ? (
                     <div className="flex flex-col items-center justify-center py-24 space-y-4 text-center">
                         <div className="w-12 h-12 rounded-full bg-red-500/10 flex items-center justify-center border border-red-500/20 text-red-500">
                             !
                         </div>
-                        <h3 className="text-xl font-bold text-white">Connection Error</h3>
-                        <p className="text-white/50 max-w-sm">{error}</p>
-                        <p className="text-xs text-white/30">Make sure the backend server is running.</p>
+                        <h3 className="text-xl font-bold text-text-primary">Connection Error</h3>
+                        <p className="text-text-primary/50 max-w-sm">{error}</p>
+                        <p className="text-xs text-text-primary/30">Make sure the backend server is running.</p>
                         <button
                             onClick={() => window.location.reload()}
-                            className="px-4 py-2 bg-white/5 hover:bg-white/10 rounded-lg text-sm text-white transition-colors"
+                            className="px-4 py-2 bg-white/5 hover:bg-white/10 rounded-lg text-sm text-text-primary transition-colors"
                         >
                             Retry Connection
                         </button>
@@ -191,7 +191,7 @@ const ConsultationModal: React.FC = () => {
                             {/* Step 1: Vehicle Type */}
                             {currentStep === 1 && (
                                 <div className="animate-fadeInUp space-y-6">
-                                    <h3 className="text-xl font-bold text-white mb-6">Select Vehicle Category</h3>
+                                    <h3 className="text-xl font-bold text-text-primary mb-6">Select Vehicle Category</h3>
                                     <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
                                         {vehicles.map(type => (
                                             <button
@@ -202,10 +202,10 @@ const ConsultationModal: React.FC = () => {
                                                 <div className="absolute inset-0 bg-gradient-to-br from-transparent to-accent-red/5 opacity-0 group-hover:opacity-100 transition-opacity"></div>
                                                 <div className="relative z-10 flex justify-between items-center">
                                                     <div>
-                                                        <h3 className="text-2xl font-bold text-white mb-2 uppercase italic font-heading group-hover:text-accent-red transition-colors">{type.name}</h3>
+                                                        <h3 className="text-2xl font-bold text-text-primary mb-2 uppercase italic font-heading group-hover:text-accent-red transition-colors">{type.name}</h3>
                                                         <p className="text-sm text-text-muted">Start a {type.name.toLowerCase()} build</p>
                                                     </div>
-                                                    <span className="text-2xl text-white/20 group-hover:text-white group-hover:translate-x-1 transition-all">→</span>
+                                                    <span className="text-2xl text-text-primary/20 group-hover:text-text-primary group-hover:translate-x-1 transition-all">→</span>
                                                 </div>
                                             </button>
                                         ))}
@@ -216,7 +216,7 @@ const ConsultationModal: React.FC = () => {
                             {/* Step 2: Region/Brand */}
                             {currentStep === 2 && (
                                 <div className="animate-fadeInUp">
-                                    <h3 className="text-xl font-bold text-white mb-6">Select Brand</h3>
+                                    <h3 className="text-xl font-bold text-text-primary mb-6">Select Brand</h3>
                                     <div className="space-y-8">
                                         {vehicles.find(v => v.name === formData.vehicle.type)?.regions.map(region => (
                                             <div key={region.id}>
@@ -226,7 +226,7 @@ const ConsultationModal: React.FC = () => {
                                                         <button
                                                             key={brand.id}
                                                             onClick={() => { setFormData({ ...formData, vehicle: { ...formData.vehicle, region: region.slug, brand: brand.name } }); nextStep(); }}
-                                                            className="p-4 bg-white/5 rounded-lg border border-white/5 hover:border-accent-red/50 hover:bg-white/10 hover:shadow-glow-sm transition-all text-sm font-medium text-white group"
+                                                            className="p-4 bg-white/5 rounded-lg border border-white/5 hover:border-accent-red/50 hover:bg-white/10 hover:shadow-glow-sm transition-all text-sm font-medium text-text-primary group"
                                                         >
                                                             <span className="group-hover:text-accent-red transition-colors">{brand.name}</span>
                                                         </button>
@@ -242,7 +242,7 @@ const ConsultationModal: React.FC = () => {
                             {currentStep === 3 && (
                                 <div className="animate-fadeInUp">
                                     <div className="flex items-center gap-3 mb-6">
-                                        <h3 className="text-xl font-bold text-white">Select Model for {formData.vehicle.brand}</h3>
+                                        <h3 className="text-xl font-bold text-text-primary">Select Model for {formData.vehicle.brand}</h3>
                                     </div>
 
                                     <div className="grid grid-cols-2 md:grid-cols-4 gap-3">
@@ -254,7 +254,7 @@ const ConsultationModal: React.FC = () => {
                                                 <button
                                                     key={model.id}
                                                     onClick={() => { setFormData({ ...formData, vehicle: { ...formData.vehicle, model: model.name } }); nextStep(); }}
-                                                    className="p-4 bg-white/5 rounded-lg border border-white/5 hover:border-accent-red/50 hover:bg-white/10 transition-all text-sm font-medium text-white hover:text-accent-red"
+                                                    className="p-4 bg-white/5 rounded-lg border border-white/5 hover:border-accent-red/50 hover:bg-white/10 transition-all text-sm font-medium text-text-primary hover:text-accent-red"
                                                 >
                                                     {model.name}
                                                 </button>
@@ -267,12 +267,12 @@ const ConsultationModal: React.FC = () => {
                             {/* Step 4: Build Goal */}
                             {currentStep === 4 && (
                                 <div className="animate-fadeInUp space-y-8">
-                                    <h3 className="text-xl font-bold text-white mb-2">Define Your Build Goal</h3>
+                                    <h3 className="text-xl font-bold text-text-primary mb-2">Define Your Build Goal</h3>
                                     {buildGoals
                                         .filter(bg => !bg.warning)
                                         .map(category => (
                                             <div key={category.id}>
-                                                <h3 className="text-sm font-bold text-white/50 uppercase tracking-wider mb-4 border-b border-white/5 pb-2">{category.name}</h3>
+                                                <h3 className="text-sm font-bold text-text-primary/50 uppercase tracking-wider mb-4 border-b border-white/5 pb-2">{category.name}</h3>
                                                 <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
                                                     {category.options.map(option => (
                                                         <button
@@ -281,13 +281,13 @@ const ConsultationModal: React.FC = () => {
                                                             className="group relative p-5 bg-white/5 rounded-xl border border-white/5 hover:border-accent-red/50 hover:bg-white/[0.08] transition-all text-left h-full flex flex-col"
                                                         >
                                                             <div className="flex justify-between items-start mb-2">
-                                                                <span className="font-bold text-white text-lg group-hover:text-accent-red transition-colors">{option.name}</span>
+                                                                <span className="font-bold text-text-primary text-lg group-hover:text-accent-red transition-colors">{option.name}</span>
                                                                 {option.warning && <span className="text-[10px] font-bold bg-accent-red/20 text-accent-red px-2 py-1 rounded border border-accent-red/20">ADVANCED</span>}
                                                             </div>
-                                                            <p className="text-xs text-text-muted mb-4 leading-relaxed group-hover:text-white/70 transition-colors flex-grow">{option.description}</p>
+                                                            <p className="text-xs text-text-muted mb-4 leading-relaxed group-hover:text-text-primary/70 transition-colors flex-grow">{option.description}</p>
                                                             <div className="flex flex-wrap gap-1.5 mt-auto">
                                                                 {option.tags.map(tag => (
-                                                                    <span key={tag} className="text-[10px] font-mono bg-black/40 px-2 py-1 rounded text-white/40 group-hover:text-white/60 border border-white/5">#{tag}</span>
+                                                                    <span key={tag} className="text-[10px] font-mono bg-black/40 px-2 py-1 rounded text-text-primary/40 group-hover:text-text-primary/60 border border-white/5">#{tag}</span>
                                                                 ))}
                                                             </div>
                                                         </button>
@@ -301,7 +301,7 @@ const ConsultationModal: React.FC = () => {
                             {/* Step 5: Location & Preferences */}
                             {currentStep === 5 && (
                                 <div className="animate-fadeInUp space-y-8 max-w-lg mx-auto w-full">
-                                    <h3 className="text-xl font-bold text-white mb-2 text-center">Logistics</h3>
+                                    <h3 className="text-xl font-bold text-text-primary mb-2 text-center">Logistics</h3>
 
                                     <div className="space-y-6">
                                         <div className="group">
@@ -310,7 +310,7 @@ const ConsultationModal: React.FC = () => {
                                                 <button
                                                     onClick={handleGetLocation}
                                                     disabled={isLocating}
-                                                    className="text-[10px] flex items-center gap-1 bg-white/5 hover:bg-white/10 text-white/50 hover:text-white px-2 py-1 rounded border border-white/5 transition-colors disabled:opacity-50"
+                                                    className="text-[10px] flex items-center gap-1 bg-white/5 hover:bg-white/10 text-text-primary/50 hover:text-text-primary px-2 py-1 rounded border border-white/5 transition-colors disabled:opacity-50"
                                                 >
                                                     {isLocating ? (
                                                         <span className="animate-pulse">Locating...</span>
@@ -323,7 +323,7 @@ const ConsultationModal: React.FC = () => {
                                             </div>
                                             <input
                                                 type="text"
-                                                className="w-full bg-white/5 border border-white/10 rounded-lg p-4 text-white placeholder-white/20 focus:border-accent-red focus:bg-white/10 focus:outline-none transition-all"
+                                                className="w-full bg-white/5 border border-white/10 rounded-lg p-4 text-text-primary placeholder-white/20 focus:border-accent-red focus:bg-white/10 focus:outline-none transition-all"
                                                 placeholder="e.g. Mumbai, Bangalore"
                                                 value={formData.location}
                                                 onChange={(e) => setFormData({ ...formData, location: e.target.value })}
@@ -332,7 +332,7 @@ const ConsultationModal: React.FC = () => {
                                         <div className="group">
                                             <label className="block text-xs font-bold text-accent-red uppercase tracking-wider mb-2">Target Timeline</label>
                                             <select
-                                                className="w-full bg-white/5 border border-white/10 rounded-lg p-4 text-white focus:border-accent-red focus:bg-white/10 focus:outline-none transition-all appearance-none cursor-pointer"
+                                                className="w-full bg-white/5 border border-white/10 rounded-lg p-4 text-text-primary focus:border-accent-red focus:bg-white/10 focus:outline-none transition-all appearance-none cursor-pointer"
                                                 value={formData.preferences.timeline}
                                                 onChange={(e) => setFormData({ ...formData, preferences: { ...formData.preferences, timeline: e.target.value } })}
                                             >
@@ -349,7 +349,7 @@ const ConsultationModal: React.FC = () => {
                             {/* Step 6: Garage Selection */}
                             {currentStep === 6 && (
                                 <div className="animate-fadeInUp space-y-6">
-                                    <h3 className="text-xl font-bold text-white mb-4">Select a Garage <span className="text-accent-red">*</span></h3>
+                                    <h3 className="text-xl font-bold text-text-primary mb-4">Select a Garage <span className="text-accent-red">*</span></h3>
                                     <p className="text-text-muted text-sm mb-6">Please select a workshop to handle your build. This ensures we can connect you with the right experts.</p>
 
                                     <div className="relative mb-4">
@@ -358,9 +358,9 @@ const ConsultationModal: React.FC = () => {
                                             placeholder="Search by name, location, or specialty..."
                                             value={garageSearch}
                                             onChange={(e) => setGarageSearch(e.target.value)}
-                                            className="w-full bg-white/5 border border-white/10 rounded-lg p-3 pl-10 text-white placeholder-white/20 focus:border-accent-red focus:bg-white/10 focus:outline-none transition-all"
+                                            className="w-full bg-white/5 border border-white/10 rounded-lg p-3 pl-10 text-text-primary placeholder-white/20 focus:border-accent-red focus:bg-white/10 focus:outline-none transition-all"
                                         />
-                                        <span className="absolute left-3 top-1/2 -translate-y-1/2 text-white/30">
+                                        <span className="absolute left-3 top-1/2 -translate-y-1/2 text-text-primary/30">
                                             <svg xmlns="http://www.w3.org/2000/svg" className="h-4 w-4" fill="none" viewBox="0 0 24 24" stroke="currentColor">
                                                 <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z" />
                                             </svg>
@@ -385,7 +385,7 @@ const ConsultationModal: React.FC = () => {
                                                             <div className={`absolute inset-0 bg-gradient-to-r from-transparent via-transparent to-accent-red/5 transition-opacity ${isSelected ? 'opacity-100' : 'opacity-0 group-hover:opacity-100'}`}></div>
 
                                                             {/* Avatar / Logo Placeholder */}
-                                                            <div className={`flex-shrink-0 w-16 h-16 rounded-full flex items-center justify-center text-xl font-bold border-2 transition-colors overflow-hidden ${isSelected ? 'bg-black text-white border-accent-red' : 'bg-bg-card text-text-muted border-white/10 group-hover:border-white/30 group-hover:text-white'}`}>
+                                                            <div className={`flex-shrink-0 w-16 h-16 rounded-full flex items-center justify-center text-xl font-bold border-2 transition-colors overflow-hidden ${isSelected ? 'bg-black text-text-primary border-accent-red' : 'bg-bg-card text-text-muted border-white/10 group-hover:border-white/30 group-hover:text-text-primary'}`}>
                                                                 {garage.imageUrl ? (
                                                                     <img
                                                                         src={garage.imageUrl}
@@ -407,12 +407,12 @@ const ConsultationModal: React.FC = () => {
 
                                                             <div className="flex-grow min-w-0">
                                                                 <div className="flex justify-between items-start mb-1">
-                                                                    <h4 className={`text-lg font-bold font-heading truncate pr-4 transition-colors ${isSelected ? 'text-accent-red' : 'text-white group-hover:text-white'}`}>
+                                                                    <h4 className={`text-lg font-bold font-heading truncate pr-4 transition-colors ${isSelected ? 'text-accent-red' : 'text-text-primary group-hover:text-text-primary'}`}>
                                                                         {garage.name}
                                                                     </h4>
                                                                     <div className="flex items-center gap-1 bg-black/40 px-2 py-1 rounded text-xs">
                                                                         <span className="text-accent-yellow">★</span>
-                                                                        <span className="font-bold text-white">{garage.rating ? garage.rating.toFixed(1) : 'New'}</span>
+                                                                        <span className="font-bold text-text-primary">{garage.rating ? garage.rating.toFixed(1) : 'New'}</span>
                                                                     </div>
                                                                 </div>
 
@@ -432,7 +432,7 @@ const ConsultationModal: React.FC = () => {
 
                                                                 {/* Specialties */}
                                                                 <div>
-                                                                    <h5 className="font-bold text-white/50 uppercase tracking-wider text-xs mb-3">Specialties</h5>
+                                                                    <h5 className="font-bold text-text-primary/50 uppercase tracking-wider text-xs mb-3">Specialties</h5>
                                                                     <div className="flex flex-wrap gap-2">
                                                                         {garage.specialties && garage.specialties.length > 0 ? (
                                                                             garage.specialties.map(spec => (
@@ -449,17 +449,17 @@ const ConsultationModal: React.FC = () => {
                                                                 {/* Contact & Info */}
                                                                 <div className="space-y-3">
                                                                     <div>
-                                                                        <h5 className="font-bold text-white/50 uppercase tracking-wider text-xs mb-1">Address</h5>
-                                                                        <p className="text-white/80">{garage.address || `${garage.location}, India`}</p>
+                                                                        <h5 className="font-bold text-text-primary/50 uppercase tracking-wider text-xs mb-1">Address</h5>
+                                                                        <p className="text-text-primary/80">{garage.address || `${garage.location}, India`}</p>
                                                                     </div>
                                                                     <div className="grid grid-cols-2 gap-4">
                                                                         <div>
-                                                                            <h5 className="font-bold text-white/50 uppercase tracking-wider text-xs mb-1">Timing</h5>
-                                                                            <p className="text-white/80">{garage.timing || "Mon - Sat: 10AM - 7PM"}</p>
+                                                                            <h5 className="font-bold text-text-primary/50 uppercase tracking-wider text-xs mb-1">Timing</h5>
+                                                                            <p className="text-text-primary/80">{garage.timing || "Mon - Sat: 10AM - 7PM"}</p>
                                                                         </div>
                                                                         <div>
-                                                                            <h5 className="font-bold text-white/50 uppercase tracking-wider text-xs mb-1">Contact</h5>
-                                                                            <p className="text-white/80">{garage.phone || "Coming soon"}</p>
+                                                                            <h5 className="font-bold text-text-primary/50 uppercase tracking-wider text-xs mb-1">Contact</h5>
+                                                                            <p className="text-text-primary/80">{garage.phone || "Coming soon"}</p>
                                                                         </div>
                                                                     </div>
                                                                 </div>
@@ -473,7 +473,7 @@ const ConsultationModal: React.FC = () => {
                                     <div className="pt-6 border-t border-white/5">
                                         <label className="block text-xs font-bold text-accent-red uppercase tracking-wider mb-2">Additional Notes</label>
                                         <textarea
-                                            className="w-full bg-white/5 border border-white/10 rounded-lg p-4 text-white placeholder-white/20 focus:border-accent-red focus:bg-white/10 focus:outline-none transition-all h-24 resize-none"
+                                            className="w-full bg-white/5 border border-white/10 rounded-lg p-4 text-text-primary placeholder-white/20 focus:border-accent-red focus:bg-white/10 focus:outline-none transition-all h-24 resize-none"
                                             placeholder="Specific brands, part numbers, or build inspirations..."
                                             value={formData.additionalNotes}
                                             onChange={(e) => setFormData({ ...formData, additionalNotes: e.target.value })}
@@ -486,7 +486,7 @@ const ConsultationModal: React.FC = () => {
                             {/* Step 7: User Details */}
                             {currentStep === 7 && (
                                 <div className="animate-fadeInUp space-y-6 max-w-lg mx-auto w-full">
-                                    <h3 className="text-xl font-bold text-white mb-2 text-center">Final Details</h3>
+                                    <h3 className="text-xl font-bold text-text-primary mb-2 text-center">Final Details</h3>
                                     <p className="text-text-muted text-sm text-center mb-6">Almost done! Enter your details so we can contact you.</p>
 
                                     <div className="space-y-6">
@@ -494,7 +494,7 @@ const ConsultationModal: React.FC = () => {
                                             <label className="block text-xs font-bold text-accent-red uppercase tracking-wider mb-2">Full Name</label>
                                             <input
                                                 type="text"
-                                                className="w-full bg-white/5 border border-white/10 rounded-lg p-4 text-white placeholder-white/20 focus:border-accent-red focus:bg-white/10 focus:outline-none transition-all"
+                                                className="w-full bg-white/5 border border-white/10 rounded-lg p-4 text-text-primary placeholder-white/20 focus:border-accent-red focus:bg-white/10 focus:outline-none transition-all"
                                                 placeholder="Enter your name"
                                                 value={formData.userName}
                                                 onChange={(e) => setFormData({ ...formData, userName: e.target.value })}
@@ -504,7 +504,7 @@ const ConsultationModal: React.FC = () => {
                                             <label className="block text-xs font-bold text-accent-red uppercase tracking-wider mb-2">Contact Number</label>
                                             <input
                                                 type="tel"
-                                                className="w-full bg-white/5 border border-white/10 rounded-lg p-4 text-white placeholder-white/20 focus:border-accent-red focus:bg-white/10 focus:outline-none transition-all"
+                                                className="w-full bg-white/5 border border-white/10 rounded-lg p-4 text-text-primary placeholder-white/20 focus:border-accent-red focus:bg-white/10 focus:outline-none transition-all"
                                                 placeholder="10-digit Mobile Number"
                                                 value={formData.userPhone}
                                                 onChange={(e) => {
@@ -512,7 +512,7 @@ const ConsultationModal: React.FC = () => {
                                                     setFormData({ ...formData, userPhone: value });
                                                 }}
                                             />
-                                            <p className="text-[10px] text-white/30 mt-1">Enter exactly 10 digits (e.g. 9876543210)</p>
+                                            <p className="text-[10px] text-text-primary/30 mt-1">Enter exactly 10 digits (e.g. 9876543210)</p>
                                         </div>
                                     </div>
 
@@ -527,9 +527,9 @@ const ConsultationModal: React.FC = () => {
                                             <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M12 9v2m0 4h.01m-6.938 4h13.856c1.54 0 2.502-1.667 1.732-3L13.732 4c-.77-1.333-2.694-1.333-3.464 0L3.34 16c-.77 1.333.192 3 1.732 3z" />
                                         </svg>
                                     </div>
-                                    <h3 className="text-3xl font-heading font-black text-white italic uppercase mb-2 text-yellow-500">Final Step Required!</h3>
+                                    <h3 className="text-3xl font-heading display text-text-primary mb-2 text-yellow-500">Final Step Required!</h3>
                                     <div className="bg-yellow-500/10 border border-yellow-500/20 p-4 rounded-lg mb-8 max-w-sm">
-                                        <p className="text-white text-sm leading-relaxed font-medium">
+                                        <p className="text-text-primary text-sm leading-relaxed font-medium">
                                             Your request is logged, but you <span className="text-yellow-500 font-bold uppercase underline">MUST</span> send the details to the garage to start the conversation.
                                         </p>
                                     </div>
@@ -539,7 +539,7 @@ const ConsultationModal: React.FC = () => {
                                             href={getWhatsAppLink() || '#'}
                                             target="_blank"
                                             rel="noopener noreferrer"
-                                            className="group relative flex items-center justify-center gap-3 px-8 py-4 mb-6 bg-[#25D366] hover:bg-[#128C7E] text-white rounded-full transition-all duration-300 shadow-[0_0_20px_rgba(37,211,102,0.6)] hover:shadow-[0_0_30px_rgba(37,211,102,0.8)] hover:-translate-y-1 animate-pulse"
+                                            className="group relative flex items-center justify-center gap-3 px-8 py-4 mb-6 bg-[#25D366] hover:bg-[#128C7E] text-text-primary rounded-full transition-all duration-300 shadow-[0_0_20px_rgba(37,211,102,0.6)] hover:shadow-[0_0_30px_rgba(37,211,102,0.8)] hover:-translate-y-1 animate-pulse"
                                         >
                                             <img
                                                 src="/whatsapp-logo.jpg"
@@ -550,7 +550,7 @@ const ConsultationModal: React.FC = () => {
                                         </a>
                                     )}
 
-                                    <button onClick={close} className="text-white/40 hover:text-white text-sm underline underline-offset-4">
+                                    <button onClick={close} className="text-text-primary/40 hover:text-text-primary text-sm underline underline-offset-4">
                                         Close Window
                                     </button>
                                 </div>
@@ -559,7 +559,7 @@ const ConsultationModal: React.FC = () => {
 
                         {/* Navigation Footer (Hidden for Step 9) */}
                         {currentStep !== 8 && (
-                            <div className="px-8 pb-8 pt-4 shrink-0 bg-[#0a0a0a] border-t border-white/5 flex justify-between items-center z-10 text-white">
+                            <div className="px-8 pb-8 pt-4 shrink-0 bg-[#0a0a0a] border-t border-white/5 flex justify-between items-center z-10 text-text-primary">
                                 {currentStep > 1 && (
                                     <button onClick={prevStep} className="btn btn-secondary">
                                         Back
@@ -571,7 +571,7 @@ const ConsultationModal: React.FC = () => {
                                         <button
                                             onClick={nextStep}
                                             disabled={!formData.location || !formData.preferences.timeline}
-                                            className="btn btn-primary px-8 py-3 disabled:opacity-50 disabled:grayscale disabled:cursor-not-allowed shadow-glow"
+                                            className="btn btn-primary px-8 py-3 disabled:opacity-50 disabled:grayscale disabled:cursor-not-allowed"
                                         >
                                             Next Step
                                         </button>

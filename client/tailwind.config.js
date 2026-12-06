@@ -1,50 +1,41 @@
 /** @type {import('tailwindcss').Config} */
+// Design system v2: warm-black paper, bone text, one signal colour, hairlines
+// instead of glows, near-square corners.
 export default {
-    content: [
-        "./index.html",
-        "./src/**/*.{js,ts,jsx,tsx}",
-    ],
+    content: ["./index.html", "./src/**/*.{js,ts,jsx,tsx}"],
     theme: {
         extend: {
             colors: {
-                'bg-primary': '#0a0a0a',
-                'bg-secondary': '#1a1a1a',
-                'bg-tertiary': '#141414',
-                'bg-card': '#1f1f1f',
-                'accent-red': '#dc2626',
-                'accent-red-hover': '#ef4444',
-                'accent-red-dark': '#b91c1c',
-                'accent-yellow': '#fbbf24',
-                'text-primary': '#ffffff',
-                'text-secondary': '#9ca3af',
-                'text-muted': '#6b7280',
+                'bg-primary': '#0b0b0a',
+                'bg-secondary': '#111110',
+                'bg-tertiary': '#0e0e0d',
+                'bg-card': '#151514',
+                'accent-red': '#ff4020',
+                'accent-red-hover': '#ff5a3d',
+                'accent-red-dark': '#c9300f',
+                'accent-yellow': '#e9b44c',
+                'text-primary': '#f3efe6',
+                'text-secondary': '#aaa59a',
+                'text-muted': '#76726a',
+                'line': 'rgba(243,239,230,0.12)',
             },
             fontFamily: {
-                primary: ['Inter', 'sans-serif'],
-                heading: ['Rajdhani', 'sans-serif'],
-                display: ['Orbitron', 'sans-serif'],
+                primary: ['"Instrument Sans"', 'system-ui', 'sans-serif'],
+                heading: ['Archivo', 'system-ui', 'sans-serif'],
+                display: ['"JetBrains Mono"', 'ui-monospace', 'monospace'],
+                mono: ['"JetBrains Mono"', 'ui-monospace', 'monospace'],
             },
-            boxShadow: {
-                'glow': '0 0 20px rgba(220, 38, 38, 0.3)',
-            },
+            borderRadius: { DEFAULT: '2px', sm: '2px', md: '2px', lg: '2px', xl: '2px', '2xl': '2px', '3xl': '2px' },
+            boxShadow: { glow: 'none' },
             keyframes: {
-                scroll: {
-                    '0%': { transform: 'translateX(0)' },
-                    '100%': { transform: 'translateX(-100%)' },
-                },
-                fadeIn: {
-                    '0%': { opacity: '0' },
-                    '100%': { opacity: '1' },
-                },
-                fadeInUp: {
-                    '0%': { opacity: '0', transform: 'translateY(10px)' },
-                    '100%': { opacity: '1', transform: 'translateY(0)' },
-                }
+                scroll: { '0%': { transform: 'translateX(0)' }, '100%': { transform: 'translateX(-100%)' } },
+                fadeIn: { '0%': { opacity: '0' }, '100%': { opacity: '1' } },
+                fadeInUp: { '0%': { opacity: '0', transform: 'translateY(12px)' }, '100%': { opacity: '1', transform: 'translateY(0)' } },
             },
             animation: {
-                'scroll': 'scroll 40s linear infinite',
-                'fadeIn': 'fadeIn 0.3s ease-out forwards',
-                'fadeInUp': 'fadeInUp 0.4s ease-out forwards',
+                scroll: 'scroll 40s linear infinite',
+                fadeIn: 'fadeIn 0.3s ease-out forwards',
+                fadeInUp: 'fadeInUp 0.5s cubic-bezier(.2,.7,.2,1) forwards',
             },
         },
     },

@@ -1,5 +1,5 @@
 import React, { useEffect } from 'react';
-import { Link } from 'react-router-dom';
+import PageHero from '../components/PageHero';
 import wheelsImg from '../assets/services/wheels.jpg';
 
 const WheelsInfo: React.FC = () => {
@@ -47,30 +47,8 @@ const WheelsInfo: React.FC = () => {
     ];
 
     return (
-        <div className="pt-24 min-h-screen bg-bg-primary text-text-primary">
-            {/* Hero Section */}
-            <section className="relative h-[60vh] flex items-center justify-center overflow-hidden">
-                <div className="absolute inset-0 z-0">
-                    <img
-                        src={wheelsImg}
-                        alt="Wheels & Tyres"
-                        className="w-full h-full object-cover opacity-30"
-                    />
-                    <div className="absolute inset-0 bg-gradient-to-t from-bg-primary via-transparent to-bg-primary/50"></div>
-                </div>
-
-                <div className="relative z-10 container-custom text-center">
-                    <Link to="/" className="inline-block mb-6 text-accent-red hover:text-white transition-colors uppercase tracking-widest text-sm font-bold">
-                        ← Back to Home
-                    </Link>
-                    <h1 className="text-4xl md:text-7xl font-heading font-black italic uppercase text-white mb-8 leading-tight drop-shadow-2xl">
-                        WHEELS <span className="text-accent-red animate-pulse-slow">& TYRES</span>
-                    </h1>
-                    <p className="text-xl md:text-2xl text-text-secondary max-w-3xl mx-auto font-light">
-                        Where performance meets the pavement.
-                    </p>
-                </div>
-            </section>
+        <div className="min-h-screen bg-bg-primary text-text-primary">
+            <PageHero image={wheelsImg} alt="Wheels & Tyres" eyebrow="Service" title={<>WHEELS <span className="text-accent-red">& TYRES</span></>} sub="Where performance meets the pavement." />
 
             {/* Content Section */}
             <section className="py-20">
@@ -78,7 +56,7 @@ const WheelsInfo: React.FC = () => {
 
                     {/* Intro */}
                     <div className="mb-16">
-                        <h2 className="text-3xl font-heading font-bold text-white mb-6 uppercase">Grip. Turn. Stop.</h2>
+                        <h2 className="text-3xl font-heading font-bold text-text-primary mb-6 uppercase">Grip. Turn. Stop.</h2>
                         <p className="text-text-secondary leading-relaxed text-lg mb-6">
                             Wheels and tyres are where performance, safety, and design come together. The right combination doesn’t just change how your car looks—it defines how it grips, turns, brakes, and communicates with the road.
                         </p>
@@ -91,11 +69,11 @@ const WheelsInfo: React.FC = () => {
 
                     {/* Wheel Types Grid */}
                     <div className="mb-16">
-                        <h2 className="text-3xl font-heading font-bold text-white mb-8 uppercase">Types of Wheels</h2>
+                        <h2 className="text-3xl font-heading font-bold text-text-primary mb-8 uppercase">Types of Wheels</h2>
                         <div className="grid md:grid-cols-2 gap-6">
                             {wheelTypes.map((item, index) => (
                                 <div key={index} className="bg-bg-card border border-white/5 p-6 rounded-xl hover:border-accent-red/30 transition-all duration-300">
-                                    <h3 className="text-xl font-bold text-white mb-2">{item.title}</h3>
+                                    <h3 className="text-xl font-bold text-text-primary mb-2">{item.title}</h3>
                                     <p className="text-text-secondary text-sm">{item.description}</p>
                                 </div>
                             ))}
@@ -104,12 +82,11 @@ const WheelsInfo: React.FC = () => {
 
                     {/* Tyre Types Grid */}
                     <div className="mb-16">
-                        <h2 className="text-3xl font-heading font-bold text-white mb-8 uppercase">Types of Tyres</h2>
+                        <h2 className="text-3xl font-heading font-bold text-text-primary mb-8 uppercase">Types of Tyres</h2>
                         <div className="grid md:grid-cols-2 gap-6">
                             {tyreTypes.map((item, index) => (
                                 <div key={index} className="bg-bg-tertiary border border-white/5 p-6 rounded-xl relative overflow-hidden group">
-                                    <div className="absolute top-0 right-0 w-24 h-24 bg-accent-red/5 rounded-full blur-[40px] translate-x-1/2 -translate-y-1/2"></div>
-                                    <h3 className="text-xl font-bold text-white mb-2 relative z-10">{item.title}</h3>
+                                    <h3 className="text-xl font-bold text-text-primary mb-2 relative z-10">{item.title}</h3>
                                     <p className="text-text-secondary text-sm relative z-10">{item.description}</p>
                                 </div>
                             ))}
@@ -122,12 +99,12 @@ const WheelsInfo: React.FC = () => {
                     <div className="bg-bg-card border-l-4 border-accent-yellow p-8 md:p-12 mb-16 relative overflow-hidden">
                         <div className="absolute inset-0 bg-[url('https://www.transparenttextures.com/patterns/carbon-fibre.png')] opacity-5"></div>
                         <div className="relative z-10">
-                            <h2 className="text-3xl font-heading font-bold text-white mb-4 uppercase">Offroad & 4x4 Support</h2>
+                            <h2 className="text-3xl font-heading font-bold text-text-primary mb-4 uppercase">Offroad & 4x4 Support</h2>
                             <p className="text-xl text-accent-yellow font-display mb-6">Built for the tough terrain.</p>
                             <p className="text-text-secondary mb-6 leading-relaxed">
                                 We specialize in equipping 4x4s and SUVs with robust, dirt-ready setups. Whether it's beadlock rims for low-pressure crawling or reinforced alloys for high-speed desert runs, we have the gear to get you anywhere.
                             </p>
-                            <ul className="grid grid-cols-2 gap-4 text-white font-bold uppercase text-sm">
+                            <ul className="grid grid-cols-2 gap-4 text-text-primary font-bold uppercase text-sm">
                                 <li className="flex items-center gap-2"><span className="text-accent-yellow">●</span> Beadlock Capability</li>
                                 <li className="flex items-center gap-2"><span className="text-accent-yellow">●</span> All-Terrain (A/T) & Mud (M/T)</li>
                                 <li className="flex items-center gap-2"><span className="text-accent-yellow">●</span> Lift Kit Compatible Offsets</li>
@@ -138,7 +115,7 @@ const WheelsInfo: React.FC = () => {
 
                     {/* Fitment services */}
                     <div className="mb-16">
-                        <h2 className="text-2xl font-heading font-bold text-white mb-6 uppercase">Professional Fitment & Setup</h2>
+                        <h2 className="text-2xl font-heading font-bold text-text-primary mb-6 uppercase">Professional Fitment & Setup</h2>
                         <ul className="space-y-4">
                             {[
                                 'Proper wheel size, width, and offset selection',
@@ -156,17 +133,17 @@ const WheelsInfo: React.FC = () => {
 
                     {/* Why It Matters */}
                     <div className="bg-bg-tertiary p-8 rounded-xl text-center">
-                        <h2 className="text-2xl font-heading font-bold text-white mb-6 uppercase">Why It Matters</h2>
+                        <h2 className="text-2xl font-heading font-bold text-text-primary mb-6 uppercase">Why It Matters</h2>
                         <div className="grid md:grid-cols-2 items-center gap-6 text-left max-w-2xl mx-auto">
                             <ul className="space-y-2">
                                 <li className="text-text-muted text-sm uppercase tracking-wider">Performance</li>
-                                <li className="text-white font-bold">Improved grip & braking</li>
-                                <li className="text-white font-bold">Better steering response</li>
+                                <li className="text-text-primary font-bold">Improved grip & braking</li>
+                                <li className="text-text-primary font-bold">Better steering response</li>
                             </ul>
                             <ul className="space-y-2">
                                 <li className="text-text-muted text-sm uppercase tracking-wider">Safety & Style</li>
-                                <li className="text-white font-bold">Correct stance safely</li>
-                                <li className="text-white font-bold">Enhanced ride quality</li>
+                                <li className="text-text-primary font-bold">Correct stance safely</li>
+                                <li className="text-text-primary font-bold">Enhanced ride quality</li>
                             </ul>
                         </div>
                     </div>
@@ -175,18 +152,14 @@ const WheelsInfo: React.FC = () => {
             </section>
 
             {/* CTA */}
-            <section className="py-20 bg-bg-secondary text-center">
-                <div className="container-custom">
-                    <h2 className="text-3xl md:text-5xl font-heading font-bold text-white mb-6 uppercase">Get The Perfect Fit.</h2>
-                    <p className="text-text-secondary mb-8 max-w-2xl mx-auto">
-                        Don't guess with offsets and tire sizes. Let us calculate the perfect setup for your build.
-                    </p>
-                    <button
-                        onClick={() => (window as any).openConsultationModal && (window as any).openConsultationModal()}
-                        className="btn btn-primary px-12 py-4 text-lg shadow-glow"
-                    >
-                        FIND MY WHEELS
-                    </button>
+            <section className="py-24 md:py-32 border-t border-line bg-bg-secondary">
+                <div className="container-custom grid md:grid-cols-[1fr_auto] gap-10 items-end">
+                    <div>
+                        <p className="eyebrow eyebrow-red mb-8">Next step</p>
+                        <h2 className="display text-[clamp(3rem,8vw,7rem)]">Get The Perfect Fit.</h2>
+                        <p className="mt-6 text-text-secondary max-w-xl">Don't guess with offsets and tire sizes. Let us calculate the perfect setup for your build.</p>
+                    </div>
+                    <button onClick={() => (window as any).openConsultationModal?.()} className="btn btn-primary !px-10 !py-5">Find My Wheels</button>
                 </div>
             </section>
         </div>
